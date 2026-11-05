@@ -133,7 +133,7 @@ body{font-family:"DM Sans",sans-serif;background:#0d0d1a;display:flex;align-item
 #screen-why .promise-cta{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:var(--sp-md) var(--px) var(--sp-lg)}
 #screen-why .promise-cta .btn-primary{background:#fff;color:#2f549c;box-shadow:0 10px 28px rgba(10,25,60,.35)}
 #screen-quality{overflow-y:hidden}
-#screen-quality .screen-body{overflow-y:hidden}
+#screen-quality .screen-body{overflow-y:auto}
 /* bottom CTA: always pinned at foot */
 .bottom-cta{padding:var(--sp-md) var(--px) var(--sp-lg);flex-shrink:0;display:flex;flex-direction:column;gap:var(--sp-md)}
 
@@ -987,6 +987,26 @@ body{font-family:"DM Sans",sans-serif;background:#0d0d1a;display:flex;align-item
 .quality-icon{width:6.5vh;height:6.5vh;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--purple-light),var(--purple));border:2px solid var(--gold-light);box-shadow:0 4px 12px rgba(25,21,57,.18);display:flex;align-items:center;justify-content:center;font-size:3vh}
 .quality-text h4{font-size:var(--fs-sm);font-weight:700;color:var(--text-dark)}
 .quality-text p{font-size:var(--fs-xs);color:var(--text-light);margin-top:0.3vh;line-height:1.35}
+.qf-tabs{display:flex;gap:0.8vh;flex-wrap:wrap;justify-content:center;margin-bottom:var(--sp-sm)}
+.qf-tab{border:1.5px solid var(--border);background:#fff;color:var(--text-mid);font-size:var(--fs-xs);font-weight:700;padding:0.6vh 1.4vh;border-radius:100px;cursor:pointer;font-family:inherit}
+.qf-tab.active{background:var(--purple);border-color:var(--purple);color:#fff}
+.qf-head{display:flex;align-items:center;gap:var(--sp-md);margin-bottom:var(--sp-sm)}
+.qf-head img{width:8vh;height:8vh;object-fit:contain;border-radius:var(--radius-sm);background:#fff;border:1.5px solid var(--border);flex-shrink:0}
+.qf-head h3{font-size:var(--fs-sm);font-weight:800;color:var(--text-dark);line-height:1.25}
+.qf-chips{display:flex;flex-wrap:wrap;gap:0.6vh;margin-top:0.6vh}
+.qf-chip{display:inline-flex;align-items:center;background:var(--green-pale);color:#166534;border:1px solid #bbf7d0;font-size:1.3vh;font-weight:700;padding:0.4vh 1.1vh;border-radius:100px}
+#screen-quality .screen-body{display:flex;flex-direction:column}
+#qualityFacts{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:var(--sp-sm)}
+#qualityFacts .quality-item{flex:1 1 0;min-height:0;align-items:center;padding:var(--sp-sm) var(--sp-md)}
+#qualityFacts .quality-text{min-width:0}
+#qualityFacts .quality-text h4{font-size:2vh}
+#qualityFacts .quality-text p{font-size:1.75vh;line-height:1.4;color:var(--text-mid)}
+#qualityFacts .qf-chip{font-size:1.5vh;padding:0.5vh 1.3vh}
+#qualityFacts .quality-icon{width:7.5vh;height:7.5vh;font-size:3.4vh}
+.qf-head{flex:0 0 auto;justify-content:center;margin-bottom:0}
+.qf-head h3{font-size:2.2vh;text-align:center}
+.qf-head img{width:9vh;height:9vh}
+.qf-tabs{flex:0 0 auto}
 .quality-verify{display:inline-flex;align-items:center;gap:4px;background:var(--green-pale);color:#166534;font-size:1.25vh;font-weight:700;padding:0.3vh 1vh;border-radius:100px;margin-top:0.5vh}
 
 /* ================================================================
@@ -2015,14 +2035,10 @@ window.__NEAT_LOGO__="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAIeCAYA
     <div class="nav-spacer"></div>
   </div>
   <div class="screen-body">
-    <h2 class="screen-title" id="quality-title">Why Quality Matters</h2>
-    <p class="screen-subtitle" id="quality-sub">Our uncompromising commitment to purity</p>
-    <div class="quality-list">
-      <div class="quality-item"><div class="quality-icon">🔬</div><div class="quality-text"><h4 id="q1-h">Triple-Layer Lab Testing</h4><p id="q1-p">HPLC · GC-MS · Clinical Bioassays for each batch</p><span class="quality-verify" id="q1-v">✅ Batch Certificate Available</span></div></div>
-      <div class="quality-item"><div class="quality-icon">🌿</div><div class="quality-text"><h4 id="q2-h">100% Vegan Softgels</h4><p id="q2-p">Plant-based capsules — unique in the Indian wellness market</p><span class="quality-verify" id="q2-v">🌱 Vegan Society Certified</span></div></div>
-      <div class="quality-item"><div class="quality-icon">💧</div><div class="quality-text"><h4 id="q3-h">Cold-Pressed Hexane-Free</h4><p id="q3-p">No chemical solvents — preserving full bioactive potency</p><span class="quality-verify" id="q3-v">⚗️ Zero Chemical Residue</span></div></div>
-      <div class="quality-item"><div class="quality-icon">🌍</div><div class="quality-text"><h4 id="q4-h">Farm-to-Shelf Traceability</h4><p id="q4-p">QR-coded lot tracking — know exactly where your herb comes from</p><span class="quality-verify" id="q4-v">🔍 Scan &amp; Verify</span></div></div>
-    </div>
+    <h2 class="screen-title" id="quality-title">Product Quality Facts</h2>
+    <p class="screen-subtitle" id="quality-sub">What’s in your product — and what’s not</p>
+    <div id="qualityTabs" class="qf-tabs"></div>
+    <div class="quality-list" id="qualityFacts"></div>
   </div>
   <div class="bottom-cta">
     <button class="btn-primary" onclick="goTo('screen-congrats',7)">🎁 <span id="quality-cta">See Your Special Offer</span></button>
@@ -2417,6 +2433,42 @@ const categoryOfConcern  = {};  // enConcernKey -> categoryKey (hair/skin/mind/.
   });
 })();
 
+
+// ===== PRODUCT QUALITY FACTS (built only from each product's own data) =====
+const _qfLabels={
+  en:{ing:'Ingredients',std:'Quality Standards',use:'How to Use',pack:'Available Packs'},
+  hi:{ing:'सामग्री',std:'गुणवत्ता मानक',use:'उपयोग कैसे करें',pack:'उपलब्ध पैक'},
+  gu:{ing:'ઘટકો',std:'ગુણવત્તા ધોરણો',use:'ઉપયોગ કેવી રીતે કરવો',pack:'ઉપલબ્ધ પેક'},
+  mr:{ing:'घटक',std:'गुणवत्ता मानके',use:'वापर कसा करावा',pack:'उपलब्ध पॅक'}
+};
+let _qfIdx=0;
+function _qfField(p,f){const l=currentLang;return (l!=='en'&&p[l+'_'+f])?p[l+'_'+f]:p[f];}
+function _qfEsc(t){return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function _qfList(){
+  if(typeof _solSolutions!=='undefined'&&_solSolutions.length) return _solSolutions.map(x=>x.product);
+  const c=window._lastConcern; return (c&&products[c])?[products[c]]:[];
+}
+function renderQualityScreen(idx){
+  const list=_qfList(), box=document.getElementById('qualityFacts'), tabs=document.getElementById('qualityTabs');
+  if(!box||!tabs) return;
+  if(typeof idx==='number') _qfIdx=idx;
+  if(_qfIdx>=list.length) _qfIdx=0;
+  tabs.innerHTML = list.length>1 ? list.map((p,i)=>`<button class="qf-tab${i===_qfIdx?' active':''}" onclick="renderQualityScreen(${i})">${_qfEsc(_qfField(p,'name'))}</button>`).join('') : '';
+  const p=list[_qfIdx]; if(!p){box.innerHTML='';return;}
+  const L=_qfLabels[currentLang]||_qfLabels.en;
+  let chips=_qfField(p,'badges');
+  if(!chips||!chips.length) chips=String(_qfField(p,'quality')||'').split(/\s*[·,]\s*/).filter(Boolean);
+  const packs=(p.variants||[]).map(v=>v.size+(v.pack?' '+v.pack:''));
+  const uniqPacks=[...new Set(packs)];
+  const card=(icon,title,body)=>`<div class="quality-item"><div class="quality-icon">${icon}</div><div class="quality-text"><h4>${title}</h4>${body}</div></div>`;
+  box.innerHTML=
+    `<div class="qf-head">${p.img?`<img src="${p.img}" alt="${_qfEsc(_qfField(p,'name'))}" onerror="this.style.display='none'">`:''}<h3>${_qfEsc(_qfField(p,'name'))}</h3></div>`+
+    card('🧾',L.ing,`<p>${_qfEsc(_qfField(p,'ingredient'))}</p>`)+
+    card('✅',L.std,`<div class="qf-chips">${chips.map(c=>`<span class="qf-chip">${_qfEsc(c)}</span>`).join('')}</div>`)+
+    card('📋',L.use,`<p>${_qfEsc(_qfField(p,'howTo'))}</p>`)+
+    (uniqPacks.length?card('📦',L.pack,`<p>${_qfEsc(uniqPacks.join(' · '))}</p>`):'');
+}
+
 // NAV
 function setProgress(s){document.getElementById('progressFill').style.width=(s===99?45:Math.round(s/7*100))+'%'}
 function resetScroll(el){
@@ -2433,6 +2485,7 @@ function goTo(id,s){
   el.classList.add('active');
   resetScroll(el);
   setProgress(s);
+  if(id==='screen-quality'){ _qfIdx=(typeof _solIdx==='number')?_solIdx:0; renderQualityScreen(); }
   // Populate congrats testimonial from selected product
   if(id==='screen-congrats'){
     const concern=window._lastConcern;
@@ -3469,20 +3522,8 @@ const langData = {
     'product-cta':         'Continue to Quality Info',
     't-prev':              'Previous', 't-next': 'Next',
     // ── QUALITY ──
-    'quality-title':       'Why Quality Matters',
-    'quality-sub':         'Our uncompromising commitment to purity',
-    'q1-h':                'Triple-Layer Lab Testing',
-    'q1-p':                'HPLC · GC-MS · Clinical Bioassays for each batch',
-    'q1-v':                '✅ Batch Certificate Available',
-    'q2-h':                '100% Vegan Softgels',
-    'q2-p':                'Plant-based capsules — unique in the Indian wellness market',
-    'q2-v':                '🌱 Vegan Society Certified',
-    'q3-h':                'Cold-Pressed Hexane-Free',
-    'q3-p':                'No chemical solvents — preserving full bioactive potency',
-    'q3-v':                '⚗️ Zero Chemical Residue',
-    'q4-h':                'Farm-to-Shelf Traceability',
-    'q4-p':                'QR-coded lot tracking — know exactly where your herb comes from',
-    'q4-v':                '🔍 Scan & Verify',
+    'quality-title':       'Product Quality Facts',
+    'quality-sub':         'What’s in your product — and what’s not',
     'quality-cta':         'See Your Special Offer',
     // ── CONGRATS ──
     'congrats-h2':         'Your Wellness Journey<br>Starts Today!',
@@ -3628,20 +3669,8 @@ const langData = {
     'product-cta':         'गुणवत्ता जानकारी पर जारी रखें',
     't-prev':              'पिछला', 't-next': 'अगला',
     // ── QUALITY ──
-    'quality-title':       'गुणवत्ता क्यों महत्वपूर्ण है',
-    'quality-sub':         'शुद्धता के प्रति हमारी अटूट प्रतिबद्धता',
-    'q1-h':                'तीन-स्तरीय लैब परीक्षण',
-    'q1-p':                'HPLC · GC-MS · हर बैच के लिए क्लिनिकल बायोएसेज',
-    'q1-v':                '✅ बैच प्रमाणपत्र उपलब्ध',
-    'q2-h':                '100% शाकाहारी सॉफ्टजेल',
-    'q2-p':                'पौधे-आधारित कैप्सूल — भारतीय वेलनेस बाजार में अनोखा',
-    'q2-v':                '🌱 वेगन सोसाइटी प्रमाणित',
-    'q3-h':                'कोल्ड-प्रेस्ड हेक्सेन-मुक्त',
-    'q3-p':                'कोई रासायनिक विलायक नहीं — पूर्ण जैव-सक्रियता संरक्षित',
-    'q3-v':                '⚗️ शून्य रासायनिक अवशेष',
-    'q4-h':                'खेत से शेल्फ तक ट्रेसेबिलिटी',
-    'q4-p':                'QR-कोडेड लॉट ट्रैकिंग — जानें आपकी जड़ी-बूटी कहाँ से आई',
-    'q4-v':                '🔍 स्कैन करें और सत्यापित करें',
+    'quality-title':       'उत्पाद गुणवत्ता तथ्य',
+    'quality-sub':         'आपके उत्पाद में क्या है — और क्या नहीं',
     'quality-cta':         'अपना विशेष ऑफर देखें',
     // ── CONGRATS ──
     'congrats-h2':         'आपकी वेलनेस यात्रा<br>आज से शुरू होती है!',
@@ -3787,20 +3816,8 @@ const langData = {
     'product-cta':         'ગુણવત્તા માહિતી ચાલુ રાખો',
     't-prev':              'પાછળ', 't-next': 'આગળ',
     // ── QUALITY ──
-    'quality-title':       'ગુણવત્તા શા માટે મહત્ત્વની છે',
-    'quality-sub':         'શુદ્ધતા પ્રત્યેની અમારી અડગ પ્રતિબદ્ધતા',
-    'q1-h':                'ત્રણ-સ્તરીય લૅબ ચકાસણી',
-    'q1-p':                'HPLC · GC-MS · દરેક બૅચ માટે ક્લિનિકલ બાયોઍસેઝ',
-    'q1-v':                '✅ બૅચ પ્રમાણપત્ર ઉપલબ્ધ',
-    'q2-h':                '100% શાકાહારી સૉફ્ટજેલ',
-    'q2-p':                'છોડ-આધારિત કૅપ્સ્યૂલ — ભારતીય વેલનેસ બજારમાં અનન્ય',
-    'q2-v':                '🌱 વેગન સોસાયટી પ્રમાણિત',
-    'q3-h':                'કોલ્ડ-પ્રેસ્ડ હૅક્ઝૅન-મુક્ત',
-    'q3-p':                'કોઈ રાસાયણિક દ્રાવક નહીં — સંપૂર્ણ જૈવ-સક્રિયતા સચવાય',
-    'q3-v':                '⚗️ શૂન્ય રાસાયણિક અવશેષ',
-    'q4-h':                'ખેતરથી શૅલ્ફ સુધી ટ્રૅઝૅબિલિટી',
-    'q4-p':                'QR-કૉડ્ડ લૉટ ટ્રૅકિંગ — જાણો તમારી ઔષધ ક્યાંથી આવી',
-    'q4-v':                '🔍 સ્કૅન કરો અને ચકાસો',
+    'quality-title':       'ઉત્પાદન ગુણવત્તા તથ્યો',
+    'quality-sub':         'તમારા ઉત્પાદનમાં શું છે — અને શું નથી',
     'quality-cta':         'તમારી વિશેષ ઑફર જુઓ',
     // ── CONGRATS ──
     'congrats-h2':         'તમારી વેલનેસ યાત્રા<br>આજથી શરૂ થાય છે!',
@@ -3946,20 +3963,8 @@ const langData = {
     'product-cta':         'गुणवत्ता माहितीकडे सुरू ठेवा',
     't-prev':              'मागे', 't-next': 'पुढे',
     // ── QUALITY ──
-    'quality-title':       'गुणवत्ता का महत्त्वाची आहे',
-    'quality-sub':         'शुद्धतेप्रती आमची अटल वचनबद्धता',
-    'q1-h':                'तीन-स्तरीय लॅब चाचणी',
-    'q1-p':                'HPLC · GC-MS · प्रत्येक बॅचसाठी क्लिनिकल बायोअॅसेज',
-    'q1-v':                '✅ बॅच प्रमाणपत्र उपलब्ध',
-    'q2-h':                '100% शाकाहारी सॉफ्टजेल',
-    'q2-p':                'वनस्पती-आधारित कॅप्सूल — भारतीय वेलनेस बाजारात अनोखे',
-    'q2-v':                '🌱 वेगन सोसायटी प्रमाणित',
-    'q3-h':                'कोल्ड-प्रेस्ड हेक्सेन-मुक्त',
-    'q3-p':                'कोणतेही रासायनिक द्रावक नाही — पूर्ण जैव-सक्रियता जपली',
-    'q3-v':                '⚗️ शून्य रासायनिक अवशेष',
-    'q4-h':                'शेतापासून शेल्फपर्यंत ट्रेसेबिलिटी',
-    'q4-p':                'QR-कोडेड लॉट ट्रॅकिंग — तुमची औषधी वनस्पती कोठून आली ते जाणा',
-    'q4-v':                '🔍 स्कॅन करा आणि सत्यापित करा',
+    'quality-title':       'उत्पादन गुणवत्ता तथ्ये',
+    'quality-sub':         'तुमच्या उत्पादनात काय आहे — आणि काय नाही',
     'quality-cta':         'तुमची विशेष ऑफर पहा',
     // ── CONGRATS ──
     'congrats-h2':         'तुमचा वेलनेस प्रवास<br>आजपासून सुरू होतो!',
@@ -4127,6 +4132,8 @@ function _rerenderCurrentScreen() {
       showPersonalizedSolutions();
     }
   }
+  const qScreen=document.getElementById('screen-quality');
+  if (qScreen && qScreen.classList.contains('active')) renderQualityScreen();
   // If the "browse by product" grid is active, rebuild it too
   const productsScreen = document.getElementById('screen-products');
   if (productsScreen && productsScreen.classList.contains('active')) {
