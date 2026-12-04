@@ -133,7 +133,7 @@ body{font-family:"DM Sans",sans-serif;background:#0d0d1a;display:flex;align-item
 #screen-why .promise-cta{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:var(--sp-md) var(--px) var(--sp-lg)}
 #screen-why .promise-cta .btn-primary{background:#fff;color:#2f549c;box-shadow:0 10px 28px rgba(10,25,60,.35)}
 #screen-quality{overflow-y:hidden}
-#screen-quality .screen-body{overflow-y:auto}
+#screen-quality .screen-body{overflow-y:hidden}
 /* bottom CTA: always pinned at foot */
 .bottom-cta{padding:var(--sp-md) var(--px) var(--sp-lg);flex-shrink:0;display:flex;flex-direction:column;gap:var(--sp-md)}
 
@@ -987,26 +987,6 @@ body{font-family:"DM Sans",sans-serif;background:#0d0d1a;display:flex;align-item
 .quality-icon{width:6.5vh;height:6.5vh;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--purple-light),var(--purple));border:2px solid var(--gold-light);box-shadow:0 4px 12px rgba(25,21,57,.18);display:flex;align-items:center;justify-content:center;font-size:3vh}
 .quality-text h4{font-size:var(--fs-sm);font-weight:700;color:var(--text-dark)}
 .quality-text p{font-size:var(--fs-xs);color:var(--text-light);margin-top:0.3vh;line-height:1.35}
-.qf-tabs{display:flex;gap:0.8vh;flex-wrap:wrap;justify-content:center;margin-bottom:var(--sp-sm)}
-.qf-tab{border:1.5px solid var(--border);background:#fff;color:var(--text-mid);font-size:var(--fs-xs);font-weight:700;padding:0.6vh 1.4vh;border-radius:100px;cursor:pointer;font-family:inherit}
-.qf-tab.active{background:var(--purple);border-color:var(--purple);color:#fff}
-.qf-head{display:flex;align-items:center;gap:var(--sp-md);margin-bottom:var(--sp-sm)}
-.qf-head img{width:8vh;height:8vh;object-fit:contain;border-radius:var(--radius-sm);background:#fff;border:1.5px solid var(--border);flex-shrink:0}
-.qf-head h3{font-size:var(--fs-sm);font-weight:800;color:var(--text-dark);line-height:1.25}
-.qf-chips{display:flex;flex-wrap:wrap;gap:0.6vh;margin-top:0.6vh}
-.qf-chip{display:inline-flex;align-items:center;background:var(--green-pale);color:#166534;border:1px solid #bbf7d0;font-size:1.3vh;font-weight:700;padding:0.4vh 1.1vh;border-radius:100px}
-#screen-quality .screen-body{display:flex;flex-direction:column}
-#qualityFacts{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:var(--sp-sm)}
-#qualityFacts .quality-item{flex:1 1 0;min-height:0;align-items:center;padding:var(--sp-sm) var(--sp-md)}
-#qualityFacts .quality-text{min-width:0}
-#qualityFacts .quality-text h4{font-size:2vh}
-#qualityFacts .quality-text p{font-size:1.75vh;line-height:1.4;color:var(--text-mid)}
-#qualityFacts .qf-chip{font-size:1.5vh;padding:0.5vh 1.3vh}
-#qualityFacts .quality-icon{width:7.5vh;height:7.5vh;font-size:3.4vh}
-.qf-head{flex:0 0 auto;justify-content:center;margin-bottom:0}
-.qf-head h3{font-size:2.2vh;text-align:center}
-.qf-head img{width:9vh;height:9vh}
-.qf-tabs{flex:0 0 auto}
 .quality-verify{display:inline-flex;align-items:center;gap:4px;background:var(--green-pale);color:#166534;font-size:1.25vh;font-weight:700;padding:0.3vh 1vh;border-radius:100px;margin-top:0.5vh}
 
 /* ================================================================
@@ -2035,16 +2015,20 @@ window.__NEAT_LOGO__="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAIeCAYA
     <div class="nav-spacer"></div>
   </div>
   <div class="screen-body">
-    <h2 class="screen-title" id="quality-title">Product Quality Facts</h2>
-    <p class="screen-subtitle" id="quality-sub">What’s in your product — and what’s not</p>
-    <div id="qualityTabs" class="qf-tabs"></div>
-    <div class="quality-list" id="qualityFacts"></div>
+    <h2 class="screen-title" id="quality-title">Why Quality Matters</h2>
+    <p class="screen-subtitle" id="quality-sub">Our uncompromising commitment to purity</p>
+    <div class="quality-list">
+      <div class="quality-item"><div class="quality-icon">🔬</div><div class="quality-text"><h4 id="q1-h">Triple-Layer Lab Testing</h4><p id="q1-p">HPLC · GC-MS · Clinical Bioassays for each batch</p><span class="quality-verify" id="q1-v">✅ Batch Certificate Available</span></div></div>
+      <div class="quality-item"><div class="quality-icon">🌿</div><div class="quality-text"><h4 id="q2-h">100% Vegan Softgels</h4><p id="q2-p">Plant-based capsules — unique in the Indian wellness market</p><span class="quality-verify" id="q2-v">🌱 Vegan Society Certified</span></div></div>
+      <div class="quality-item"><div class="quality-icon">💧</div><div class="quality-text"><h4 id="q3-h">Cold-Pressed Hexane-Free</h4><p id="q3-p">No chemical solvents — preserving full bioactive potency</p><span class="quality-verify" id="q3-v">⚗️ Zero Chemical Residue</span></div></div>
+      <div class="quality-item"><div class="quality-icon">🌍</div><div class="quality-text"><h4 id="q4-h">Farm-to-Shelf Traceability</h4><p id="q4-p">QR-coded lot tracking — know exactly where your herb comes from</p><span class="quality-verify" id="q4-v">🔍 Scan &amp; Verify</span></div></div>
+    </div>
   </div>
   <div class="bottom-cta">
     <button class="btn-primary" onclick="goTo('screen-congrats',7)">🎁 <span id="quality-cta">See Your Special Offer</span></button>
   </div>
   <div class="legal-footer" id="lf-quality">
-    Lab certifications &amp; scientific documentation available on request · Scientific claims are for informational purposes only · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById('disclaimerModal').classList.add('open')">Disclaimers</span>
+    Scientific claims are for informational purposes only · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById('disclaimerModal').classList.add('open')">Disclaimers</span>
   </div>
 </div>
 
@@ -2183,7 +2167,7 @@ document.querySelectorAll("img.home-logo-img, img.nav-logo-img").forEach(functio
         </div>
       </div>
 
-      <p class="trust-note" id="trust-note">FSSAI Approved · GMP Certified · Cruelty-Free · Made in India 🇮🇳</p>
+      <p class="trust-note" id="trust-note">FSSAI / AYUSH / FDC Licensed · GMP Certified · Made in India 🇮🇳</p>
     </div>
 
   </div>
@@ -2243,11 +2227,11 @@ document.querySelectorAll("img.home-logo-img, img.nav-logo-img").forEach(functio
     <h4>⭐ Testimonial Disclaimer</h4>
     <p>Testimonials displayed represent individual experiences and results may vary from person to person. They do not constitute guaranteed product outcomes.</p>
 
-    <h4>🏛️ AYUSH Compliance</h4>
-    <p>NEAT Everyday products are manufactured in compliance with applicable AYUSH regulations. References to Ayurvedic heritage are traditional and cultural in nature and are not intended as therapeutic, curative or disease-treatment claims. AYUSH Licence details are available on request at the store counter.</p>
+    <h4>🏛️ Licensing</h4>
+    <p>NEAT Everyday products are licensed under FSSAI, AYUSH or FDC as applicable to each product; the licence type is shown on each product card. References to Ayurvedic heritage are traditional and cultural in nature and are not intended as therapeutic, curative or disease-treatment claims.</p>
 
     <h4>🔬 Scientific Claims</h4>
-    <p>References to scientific studies and research publications are for informational purposes. Supporting laboratory reports, certification records and research documentation are maintained by the Company and available for regulatory review on request.</p>
+    <p>References to scientific studies, research and active compounds are for general informational purposes only and should not be read as a claim that the product will produce a particular result.</p>
 
     <button class="disclaimer-modal-close" onclick="document.getElementById('disclaimerModal').classList.remove('open')">✓ I Understand — Close</button>
   </div>
@@ -2376,6 +2360,8 @@ const products={
 "Daily Nutrition Gap Filling":{name:"Multivitamin Gummies",img:"multivitamin-gummies.png",type:"Gummies · Pack of 5 / 15",price:"Rs.300",variants:[{size:"5 Pcs",price:"Rs.100",pack:"Pack"},{size:"15 Pcs",price:"Rs.300",pack:"Pack",popular:true}],desc:"Seven essential vitamins at up to 80% RDA per gummy — A, C, D3, E, B9, B12, and Biotin — covering immunity, energy metabolism, skin, and bone strength. Grapeseed and Panax Ginseng extracts add antioxidant and energy support for complete everyday nutrition.",hi_desc:"प्रति गमी 80% RDA तक सात आवश्यक विटामिन — A, C, D3, E, B9, B12 और बायोटिन — जो प्रतिरक्षा, ऊर्जा मेटाबॉलिज़्म, त्वचा और हड्डियों की मज़बूती को कवर करते हैं। ग्रेपसीड और पैनेक्स जिनसेंग अर्क संपूर्ण दैनिक पोषण के लिए एंटीऑक्सीडेंट और ऊर्जा सहायता जोड़ते हैं।",gu_desc:"દરેક ગમીમાં 80% RDA સુધી સાત આવશ્યક વિટામિન — A, C, D3, E, B9, B12 અને બાયોટિન — જે રોગપ્રતિકારક શક્તિ, ઊર્જા મેટાબોલિઝમ, ત્વચા અને હાડકાંની મજબૂતીને આવરી લે છે. ગ્રેપસીડ અને પેનેક્સ જિનસેંગ અર્ક સંપૂર્ણ દૈનિક પોષણ માટે એન્ટીઓક્સિડન્ટ અને ઊર્જા સપોર્ટ ઉમેરે છે.",mr_desc:"प्रत्येक गमीत 80% RDA पर्यंत सात आवश्यक विटामिन — A, C, D3, E, B9, B12 आणि बायोटिन — जे रोगप्रतिकारशक्ती, ऊर्जा चयापचय, त्वचा आणि हाडांची मजबुती यांना व्यापतात. ग्रेपसीड आणि पॅनॅक्स जिनसेंग अर्क संपूर्ण दैनंदिन पोषणासाठी अँटिऑक्सिडंट व ऊर्जा आधार देतात.",ingredient:"Vitamins A, C, D3, E, B9, B12, Biotin; Grapeseed & Panax Ginseng extracts",quality:"No Added Sugar · No Artificial Colour · No Preservatives · Vegan",hi_quality:"अतिरिक्त चीनी नहीं · कृत्रिम रंग नहीं · प्रिज़र्वेटिव नहीं · वीगन",gu_quality:"વધારાની ખાંડ નહીં · કૃત્રિમ રંગ નહીં · પ્રિઝર્વેટિવ નહીં · વીગન",mr_quality:"अतिरिक्त साखर नाही · कृत्रिम रंग नाही · प्रिझर्व्हेटिव्ह नाहीत · व्हेगन",howTo:"1 gummy daily, or as directed by a healthcare professional.",hi_howTo:"रोज़ 1 गमी, या स्वास्थ्य विशेषज्ञ के निर्देशानुसार।",gu_howTo:"દરરોજ 1 ગમી, અથવા આરોગ્ય નિષ્ણાતની સૂચના મુજબ.",mr_howTo:"दररोज 1 गमी, किंवा आरोग्य तज्ज्ञांच्या सल्ल्यानुसार.",benefits:["Strengthens immune defence", "Supports energy metabolism", "Promotes skin, hair, and nail health", "Contributes to bone strength"],hi_benefits:["प्रतिरक्षा सुरक्षा मज़बूत करे", "ऊर्जा मेटाबॉलिज़्म में सहायक", "त्वचा, बाल और नाखूनों के स्वास्थ्य को बढ़ावा", "हड्डियों की मज़बूती में योगदान"],gu_benefits:["રોગપ્રતિકારક સુરક્ષા મજબૂત કરે", "ઊર્જા મેટાબોલિઝમમાં મદદ", "ત્વચા, વાળ અને નખના સ્વાસ્થ્યને પ્રોત્સાહન", "હાડકાંની મજબૂતીમાં યોગદાન"],mr_benefits:["रोगप्रतिकारक संरक्षण मजबूत करते", "ऊर्जा चयापचयास आधार", "त्वचा, केस व नखांच्या आरोग्यास चालना", "हाडांच्या मजबुतीस हातभार"],badges:["No Added Sugar", "No Artificial Colour", "No Preservatives", "Vegan"],hi_badges:["अतिरिक्त चीनी नहीं", "कृत्रिम रंग नहीं", "प्रिज़र्वेटिव नहीं", "वीगन"],gu_badges:["વધારાની ખાંડ નહીં", "કૃત્રિમ રંગ નહીં", "પ્રિઝર્વેટિવ નહીં", "વીગન"],mr_badges:["अतिरिक्त साखर नाही", "कृत्रिम रंग नाही", "प्रिझर्व्हेटिव्ह नाहीत", "व्हेगन"],also:[{name:"Vitamin B12 + D3 Gummies",type:"Gummies · 15 Pieces",price:"Rs.435",rating:"4.7"},{name:"Immunity Booster Capsules",type:"Vegan Softgel · 60 caps",price:"Rs.1,188",rating:"4.7"}]},
 "Vitamin E & Muscle Recovery":{name:"Wheat Germ Oil Capsules",img:"wheatgerm-oil.png",type:"Softgel · Blister 10/30/60 · Jar 60",price:"Rs.1350",variants:[{size:"10 Caps",price:"Rs.225",pack:"Blister"},{size:"30 Caps",price:"Rs.675",pack:"Blister"},{size:"60 Caps",price:"Rs.1350",pack:"Blister",popular:true},{size:"60 Caps",price:"Rs.1350",pack:"Jar"}],desc:"Cold-pressed from the wheat kernel's most nutrient-dense fraction, this oil delivers one of the highest natural concentrations of Vitamin E in any plant oil, alongside octacosanol for tissue repair — working from within to slow the oxidative damage that ages skin.",hi_desc:"गेहूं के दाने के सबसे पोषक भाग से कोल्ड-प्रेस्ड, यह तेल किसी भी वनस्पति तेल में विटामिन E की सबसे अधिक प्राकृतिक सांद्रता में से एक प्रदान करता है, साथ में ऊतक मरम्मत के लिए ऑक्टाकोसानॉल — भीतर से काम करते हुए त्वचा को बूढ़ा करने वाली ऑक्सीडेटिव क्षति को धीमा करता है।",gu_desc:"ઘઉંના દાણાના સૌથી પોષક ભાગમાંથી કાચીઘાણીનું, આ તેલ કોઈપણ વનસ્પતિ તેલમાં વિટામિન Eની સૌથી વધુ કુદરતી સાંદ્રતામાંની એક આપે છે, સાથે પેશીઓના સમારકામ માટે ઓક્ટાકોસાનોલ — અંદરથી કામ કરીને ત્વચાને વૃદ્ધ બનાવતા ઓક્સિડેટિવ નુકસાનને ધીમું કરે છે.",mr_desc:"गव्हाच्या दाण्याच्या सर्वाधिक पोषक भागातून कोल्ड-प्रेस्ड केलेले हे तेल कोणत्याही वनस्पती तेलातील विटामिन E च्या सर्वाधिक नैसर्गिक प्रमाणांपैकी एक देते, सोबत ऊती दुरुस्तीसाठी ऑक्टाकोसॅनॉल — आतून काम करून त्वचेला वृद्ध करणारे ऑक्सिडेटिव्ह नुकसान मंदावते.",ingredient:"Wheat Germ Oil (Vitamin E, Octacosanol)",quality:"100% Vegan · Gluten-Free · No Preservatives",hi_quality:"100% वीगन · ग्लूटेन-फ्री · कोई प्रिज़र्वेटिव नहीं",gu_quality:"100% વીગન · ગ્લુટેન-ફ્રી · કોઈ પ્રિઝર્વેટિવ નહીં",mr_quality:"100% व्हेगन · ग्लूटेन-फ्री · प्रिझर्व्हेटिव्ह नाहीत",howTo:"2 softgels daily after meals.",hi_howTo:"भोजन के बाद रोज़ 2 सॉफ्टजेल।",gu_howTo:"ભોજન પછી દરરોજ 2 સોફ્ટજેલ.",mr_howTo:"जेवणानंतर दररोज 2 सॉफ्टजेल.",benefits:["Promotes skin vitality and elasticity", "Contributes to tissue nourishment", "Helps in fading scars", "Known for antioxidant activity"],hi_benefits:["त्वचा की जीवंतता और लोच को बढ़ावा", "ऊतकों के पोषण में योगदान", "दाग-निशान हल्के करने में मदद", "एंटीऑक्सीडेंट गुणों के लिए जाना जाता है"],gu_benefits:["ત્વચાની તાજગી અને સ્થિતિસ્થાપકતાને પ્રોત્સાહન", "પેશીઓના પોષણમાં યોગદાન", "ડાઘ ઝાંખા કરવામાં મદદ", "એન્ટીઓક્સિડન્ટ ગુણ માટે જાણીતું"],mr_benefits:["त्वचेचा तजेला व लवचिकता वाढवते", "ऊतींच्या पोषणास हातभार", "व्रण फिकट करण्यास मदत", "अँटिऑक्सिडंट गुणधर्मासाठी ओळखले जाते"],badges:["🌱 100% Vegan", "🌾 Gluten-Free", "🚫 No Preservatives"],hi_badges:["🌱 100% वीगन", "🌾 ग्लूटेन-फ्री", "🚫 कोई प्रिज़र्वेटिव नहीं"],gu_badges:["🌱 100% વીગન", "🌾 ગ્લુટેન-ફ્રી", "🚫 કોઈ પ્રિઝર્વેટિવ નહીં"],mr_badges:["🌱 100% व्हेगन", "🌾 ग्लूटेन-फ्री", "🚫 प्रिझर्व्हेटिव्ह नाहीत"],also:[{name:"Omega 3-6-9 Capsules",type:"Vegan Softgel · 60 caps",price:"Rs.1,230",rating:"4.7"},{name:"Walnut Oil",type:"Premium Oil · 100ml",price:"Rs.990",rating:"4.9"}]},
 "Gentle Digestive Detox":{name:"Triphala & A2 Ghee",img:"triphala-softgel.png",type:"Softgel · A2 Ghee Superblend · Blister 10/30/60",price:"Rs.1890",variants:[{size:"10 Caps",price:"Rs.315",pack:"Blister"},{size:"30 Caps",price:"Rs.945",pack:"Blister"},{size:"60 Caps",price:"Rs.1890",pack:"Blister",popular:true}],desc:"Amalaki, Bibhitaki, and Haritaki each cleanse a different section of the digestive tract; carried in A2 Ghee with Guggul, this is one of Ayurveda's most trusted long-term gut maintenance formulas — by balancing all three doshas (Vata, Pitta and Kapha).",hi_desc:"आंवला, बहेड़ा और हरड़ — प्रत्येक पाचन तंत्र के अलग हिस्से को साफ़ करता है; गुग्गुल के साथ A2 घी में, यह आयुर्वेद के सबसे भरोसेमंद दीर्घकालिक आंत-देखभाल फ़ॉर्मूलों में से एक है — तीनों दोषों (वात, पित्त और कफ) को संतुलित करके।",gu_desc:"આમળા, બહેડા અને હરડે — દરેક પાચનતંત્રના અલગ ભાગને સાફ કરે છે; ગુગળ સાથે A2 ઘીમાં, આ આયુર્વેદના સૌથી વિશ્વસનીય લાંબા ગાળાના આંતરડા-સંભાળ ફોર્મ્યુલામાંનું એક છે — ત્રણેય દોષો (વાત, પિત્ત અને કફ)ને સંતુલિત કરીને.",mr_desc:"आवळा, बेहडा आणि हिरडा — प्रत्येक पचनसंस्थेचा वेगळा भाग स्वच्छ करतो; गुग्गुळासह A2 तुपात, हे आयुर्वेदातील सर्वात विश्वासार्ह दीर्घकालीन आतडे-निगा फॉर्म्युलांपैकी एक आहे — तिन्ही दोष (वात, पित्त आणि कफ) संतुलित करून.",ingredient:"A2 Ghee, Amalaki, Bibhitaki, Haritaki, Guggul",quality:"No Preservatives · GMP Certified · Gluten-Free",hi_quality:"कोई प्रिज़र्वेटिव नहीं · GMP प्रमाणित · ग्लूटेन-फ्री",gu_quality:"કોઈ પ્રિઝર્વેટિવ નહીં · GMP પ્રમાણિત · ગ્લુટેન-ફ્રી",mr_quality:"प्रिझर्व्हेटिव्ह नाहीत · GMP प्रमाणित · ग्लूटेन-फ्री",howTo:"Take 2 capsules daily after meals or as directed.",hi_howTo:"भोजन के बाद रोज़ 2 कैप्सूल लें या निर्देशानुसार।",gu_howTo:"ભોજન પછી દરરોજ 2 કેપ્સ્યુલ લો અથવા સૂચના મુજબ.",mr_howTo:"जेवणानंतर दररोज 2 कॅप्सूल घ्या किंवा सांगितल्याप्रमाणे.",benefits:["Naturally rich in Vitamin C", "Helps reduce eye strain", "Promotes digestive regularity", "Helps reduce body fat"],hi_benefits:["प्राकृतिक रूप से विटामिन C से भरपूर", "आँखों का तनाव कम करने में मदद", "नियमित पाचन को बढ़ावा", "शरीर की चर्बी कम करने में मदद"],gu_benefits:["કુદરતી રીતે વિટામિન Cથી ભરપૂર", "આંખોનો તાણ ઘટાડવામાં મદદ", "નિયમિત પાચનને પ્રોત્સાહન", "શરીરની ચરબી ઘટાડવામાં મદદ"],mr_benefits:["नैसर्गिकरीत्या विटामिन C ने समृद्ध", "डोळ्यांवरील ताण कमी करण्यास मदत", "नियमित पचनास चालना", "शरीरातील चरबी कमी करण्यास मदत"],badges:["🚫 No Preservatives", "✅ GMP Certified", "🌾 Gluten-Free"],hi_badges:["🚫 कोई प्रिज़र्वेटिव नहीं", "✅ GMP प्रमाणित", "🌾 ग्लूटेन-फ्री"],gu_badges:["🚫 કોઈ પ્રિઝર્વેટિવ નહીં", "✅ GMP પ્રમાણિત", "🌾 ગ્લુટેન-ફ્રી"],mr_badges:["🚫 प्रिझर्व्हेटिव्ह नाहीत", "✅ GMP प्रमाणित", "🌾 ग्लूटेन-फ्री"],also:[{name:"Castor Oil Capsules",type:"Vegan Softgel · 60 caps",price:"Rs.930",rating:"4.7"},{name:"Castromix Capsules",type:"Vegan Softgel · 60 caps",price:"Rs.1,140",rating:"4.7"}]},
+"Keto & Instant Energy":{name:"MCT Oil Capsules",img:"mct-oil-softgel.png",type:"Softgel · Jar 60",price:"",variants:[{size:"60 Caps",price:"",pack:"Jar",popular:true}],desc:"Medium-chain triglycerides from coconut bypass normal digestion, entering the bloodstream directly and converting to energy almost immediately — clean, fast-acting fuel without a blood sugar spike. Best for people following keto and low-carb diets.",hi_desc:"नारियल से प्राप्त मीडियम-चेन ट्राइग्लिसराइड्स सामान्य पाचन को बायपास करके सीधे रक्त में पहुँचते हैं और लगभग तुरंत ऊर्जा में बदल जाते हैं — ब्लड शुगर बढ़ाए बिना स्वच्छ, तेज़ ऊर्जा। कीटो और लो-कार्ब डाइट अपनाने वालों के लिए सबसे उपयुक्त।",gu_desc:"નાળિયેરમાંથી મળતા મીડિયમ-ચેન ટ્રાઇગ્લિસરાઇડ્સ સામાન્ય પાચનને બાયપાસ કરીને સીધા લોહીમાં પહોંચે છે અને લગભગ તરત ઊર્જામાં ફેરવાય છે — બ્લડ શુગર વધાર્યા વિના સ્વચ્છ, ઝડપી ઊર્જા. કીટો અને લો-કાર્બ ડાયેટ અનુસરતા લોકો માટે શ્રેષ્ઠ.",mr_desc:"नारळापासून मिळणारे मीडियम-चेन ट्रायग्लिसराइड्स सामान्य पचन टाळून थेट रक्तात जातात आणि जवळजवळ लगेच ऊर्जेत रूपांतरित होतात — रक्तातील साखर न वाढवता स्वच्छ, जलद ऊर्जा. कीटो आणि लो-कार्ब आहार घेणाऱ्यांसाठी सर्वोत्तम.",ingredient:"MCT Oil (from coconut)",quality:"100% Vegan · Gluten-Free · No Preservatives",hi_quality:"100% वीगन · ग्लूटेन-फ्री · कोई प्रिज़र्वेटिव नहीं",gu_quality:"100% વીગન · ગ્લુટેન-ફ્રી · કોઈ પ્રિઝર્વેટિવ નહીં",mr_quality:"100% व्हेगन · ग्लूटेन-फ्री · प्रिझर्व्हेटिव्ह नाहीत",howTo:"2 softgels daily after meals.",hi_howTo:"भोजन के बाद रोज़ 2 सॉफ्टजेल।",gu_howTo:"ભોજન પછી દરરોજ 2 સોફ્ટજેલ.",mr_howTo:"जेवणानंतर दररोज 2 सॉफ्टजेल.",benefits:["Delivers a quick source of energy", "Helps with metabolic health", "Promotes mental alertness", "Builds physical endurance"],hi_benefits:["ऊर्जा का त्वरित स्रोत", "मेटाबॉलिक स्वास्थ्य में मदद", "मानसिक सतर्कता को बढ़ावा", "शारीरिक सहनशक्ति बढ़ाए"],gu_benefits:["ઊર્જાનો ઝડપી સ્ત્રોત", "મેટાબોલિક સ્વાસ્થ્યમાં મદદ", "માનસિક સતર્કતાને પ્રોત્સાહન", "શારીરિક સહનશક્તિ વધારે"],mr_benefits:["ऊर्जेचा जलद स्रोत", "चयापचय आरोग्यास मदत", "मानसिक सतर्कतेस चालना", "शारीरिक सहनशक्ती वाढवते"],badges:["🌱 100% Vegan", "🌾 Gluten-Free", "🚫 No Preservatives"],hi_badges:["🌱 100% वीगन", "🌾 ग्लूटेन-फ्री", "🚫 कोई प्रिज़र्वेटिव नहीं"],gu_badges:["🌱 100% વીગન", "🌾 ગ્લુટેન-ફ્રી", "🚫 કોઈ પ્રિઝર્વેટિવ નહીં"],mr_badges:["🌱 100% व्हेगन", "🌾 ग्लूटेन-फ्री", "🚫 प्रिझर्व्हेटिव्ह नाहीत"],also:[{name:"Coconut Oil",type:"Nutra Oil · 100ml",price:"Rs.245",rating:"4.8"},{name:"Omega 3-6-9 Capsules",type:"Vegan Softgel · 60 caps",price:"Rs.900",rating:"4.7"}]},
+"Everyday Immunity & Hair Support":{name:"Kalonji Oil",img:"kalonji-oil.png",type:"Vital Oil · Bottle 100/250ml",price:"",variants:[{size:"100ml",price:"",pack:"Bottle",popular:true},{size:"250ml",price:"",pack:"Bottle"}],desc:"With 2.46% thymoquinone preserved through first-press cold extraction, this antioxidant-rich Kalonji or Black seed oil retains a higher concentration of active compounds than conventionally processed alternatives.",hi_desc:"फर्स्ट-प्रेस कोल्ड एक्सट्रैक्शन से संरक्षित 2.46% थाइमोक्विनोन के साथ, यह एंटीऑक्सीडेंट-युक्त कलौंजी या काले बीज का तेल पारंपरिक रूप से प्रोसेस किए गए विकल्पों की तुलना में सक्रिय तत्वों की अधिक मात्रा बनाए रखता है।",gu_desc:"ફર્સ્ટ-પ્રેસ કોલ્ડ એક્સટ્રેક્શનથી જાળવેલ 2.46% થાઇમોક્વિનોન સાથે, આ એન્ટીઑક્સિડન્ટ-સમૃદ્ધ કલોંજી અથવા કાળા બીજનું તેલ પરંપરાગત રીતે પ્રોસેસ કરેલા વિકલ્પો કરતાં સક્રિય તત્વોની વધુ માત્રા જાળવી રાખે છે.",mr_desc:"फर्स्ट-प्रेस कोल्ड एक्स्ट्रॅक्शनद्वारे टिकवलेल्या 2.46% थायमोक्विनोनसह, हे अँटिऑक्सिडंट-समृद्ध कलौंजी किंवा काळ्या बियांचे तेल पारंपरिक पद्धतीने प्रक्रिया केलेल्या पर्यायांपेक्षा सक्रिय घटकांचे अधिक प्रमाण टिकवून ठेवते.",ingredient:"Cold-pressed Kalonji (Black Seed) Oil — 2.46% thymoquinone",quality:"Cold Pressed · 100% Pure · No Additives",hi_quality:"कोल्ड-प्रेस्ड · 100% शुद्ध · कोई एडिटिव नहीं",gu_quality:"કાચીઘાણીનું · 100% શુદ્ધ · કોઈ ઉમેરણ નહીં",mr_quality:"कोल्ड-प्रेस्ड · 100% शुद्ध · ॲडिटिव्ह नाही",howTo:"Consume 1 tsp on an empty stomach or as directed. For external use, mix with a carrier oil before applying on skin or scalp.",hi_howTo:"खाली पेट 1 छोटा चम्मच लें या निर्देशानुसार। बाहरी उपयोग के लिए, त्वचा या स्कैल्प पर लगाने से पहले किसी कैरियर ऑयल में मिलाएँ।",gu_howTo:"ખાલી પેટે 1 નાની ચમચી લો અથવા સૂચના મુજબ. બાહ્ય ઉપયોગ માટે, ત્વચા અથવા માથાની ચામડી પર લગાવતા પહેલાં કેરિયર ઓઇલમાં ભેળવો.",mr_howTo:"रिकाम्या पोटी 1 छोटा चमचा घ्या किंवा सांगितल्याप्रमाणे. बाह्य वापरासाठी, त्वचा किंवा टाळूवर लावण्यापूर्वी कॅरियर तेलात मिसळा.",benefits:["Strengthens immune response", "Promotes respiratory comfort", "Helps with joint support", "Encourages healthy hair growth"],hi_benefits:["रोग प्रतिरोधक प्रतिक्रिया मज़बूत करे", "श्वसन आराम को बढ़ावा", "जोड़ों को सहारा देने में मदद", "स्वस्थ बालों के विकास को प्रोत्साहन"],gu_benefits:["રોગપ્રતિકારક પ્રતિભાવ મજબૂત કરે", "શ્વસન આરામને પ્રોત્સાહન", "સાંધાને ટેકો આપવામાં મદદ", "સ્વસ્થ વાળના વિકાસને પ્રોત્સાહન"],mr_benefits:["रोगप्रतिकारक प्रतिसाद मजबूत करते", "श्वसनास आराम देते", "सांध्यांना आधार देण्यास मदत", "केसांच्या निरोगी वाढीस प्रोत्साहन"],badges:["💧 Cold Pressed", "🌿 100% Pure", "🧪 No Additives"],hi_badges:["💧 कोल्ड-प्रेस्ड", "🌿 100% शुद्ध", "🧪 कोई एडिटिव नहीं"],gu_badges:["💧 કાચીઘાણીનું", "🌿 100% શુદ્ધ", "🧪 કોઈ ઉમેરણ નહીં"],mr_badges:["💧 कोल्ड-प्रेस्ड", "🌿 100% शुद्ध", "🧪 ॲडिटिव्ह नाही"],also:[{name:"Kalonji Oil Capsules",type:"Vegan Softgel · 60 caps",price:"Rs.1080",rating:"4.7"},{name:"Castor Oil",type:"Vital Oil · 200ml",price:"Rs.300",rating:"4.8"}]},
 };
 const subPopular={
   // Hair
@@ -2398,6 +2384,36 @@ const subPopular={
   "Immunity Boost":"MUST HAVE","Seasonal Protection":"TOP PICK","Anti-Inflammation":"POPULAR","Longevity & Healthy Aging":"🆕 NEW"
 };
 
+
+// ── LICENCE TYPE PER PRODUCT (source: company product licence sheet) ──
+// Products not listed here show no licence badge until confirmed.
+const productLicence = {
+  // Gummies
+  "Vitamin B12 + D3 Gummies":"FSSAI","Shilajit+ Gummies":"AYUSH","Multivitamin Gummies":"FSSAI","Apple Cider Vinegar Gummies":"AYUSH",
+  // A2 Ghee superblends
+  "Ashwagandha & A2 Ghee":"AYUSH","Trikatu Ghee Softgel":"AYUSH","Triphala & A2 Ghee":"AYUSH","Brahmi & A2 Ghee":"AYUSH","Turmeric & A2 Ghee":"AYUSH",
+  // Softgel capsules
+  "Castor Oil Capsules":"FSSAI","Kalonji Oil Capsules":"FSSAI","Garlic Oil Capsules":"FSSAI","Omega 3-6-9 Capsules":"FSSAI",
+  "Evening Primrose Oil Capsules":"FSSAI","Immunity Booster Capsules":"FSSAI","Flaxseed Oil Capsules":"FSSAI","Neem Seed Oil Capsules":"FSSAI",
+  "Fenugreek Oil Capsules":"AYUSH","Wheat Germ Oil Capsules":"AYUSH","Castromix Capsules":"AYUSH",
+  // Oils
+  "Kalonji Oil":"FSSAI","Castor Oil":"FSSAI","MCT Oil":"FSSAI","Yellow Mustard Oil":"FSSAI","Black Sesame Oil":"FSSAI","Coconut Oil":"FSSAI",
+  "Olive Oil":"FSSAI","Walnut Oil":"FSSAI","Pistachio Oil":"FSSAI","Almond Oil":"FSSAI",
+  // Skincare
+  "Aloe Vera Gel":"FDC","Pushkar Rosewater":"FSSAI"
+};
+const _licenceLabel = {
+  FSSAI:{en:'FSSAI Licensed',hi:'FSSAI लाइसेंस प्राप्त',gu:'FSSAI લાઇસન્સ પ્રાપ્ત',mr:'FSSAI परवानाधारक'},
+  AYUSH:{en:'AYUSH Licensed',hi:'AYUSH लाइसेंस प्राप्त',gu:'AYUSH લાઇસન્સ પ્રાપ્ત',mr:'AYUSH परवानाधारक'},
+  FDC:{en:'FDC Licensed',hi:'FDC लाइसेंस प्राप्त',gu:'FDC લાઇસન્સ પ્રાપ્ત',mr:'FDC परवानाधारक'}
+};
+function _licenceBadge(name){
+  const lic = productLicence[name];
+  if(!lic) return '';
+  const icon = lic==='AYUSH' ? '🏛️' : '🛡️';
+  const lbl = (_licenceLabel[lic][currentLang] || _licenceLabel[lic].en);
+  return `<div class="pc-cert-divider"></div><div class="pc-cert-cell">${icon} ${lbl}</div>`;
+}
 
 // ── PRODUCT ⇄ CONCERN REVERSE MAP ──
 // Built once from `products` (concern key → product). Groups every concern
@@ -2422,7 +2438,9 @@ const categoryOfConcern  = {};  // enConcernKey -> categoryKey (hair/skin/mind/.
     "Daily Nutrition Gap Filling": "vitality",
     "Vitamin E & Muscle Recovery": "weight",
     "Gentle Digestive Detox": "digestion",
-    "Hair and Skin Glow Support": "hair"
+    "Hair and Skin Glow Support": "hair",
+    "Keto & Instant Energy": "weight",
+    "Everyday Immunity & Hair Support": "vitality"
   });
   Object.keys(products).forEach(concernKey=>{
     const p=products[concernKey];
@@ -2432,42 +2450,6 @@ const categoryOfConcern  = {};  // enConcernKey -> categoryKey (hair/skin/mind/.
     productReverseMap[p.name].concerns.push(concernKey);
   });
 })();
-
-
-// ===== PRODUCT QUALITY FACTS (built only from each product's own data) =====
-const _qfLabels={
-  en:{ing:'Ingredients',std:'Quality Standards',use:'How to Use',pack:'Available Packs'},
-  hi:{ing:'सामग्री',std:'गुणवत्ता मानक',use:'उपयोग कैसे करें',pack:'उपलब्ध पैक'},
-  gu:{ing:'ઘટકો',std:'ગુણવત્તા ધોરણો',use:'ઉપયોગ કેવી રીતે કરવો',pack:'ઉપલબ્ધ પેક'},
-  mr:{ing:'घटक',std:'गुणवत्ता मानके',use:'वापर कसा करावा',pack:'उपलब्ध पॅक'}
-};
-let _qfIdx=0;
-function _qfField(p,f){const l=currentLang;return (l!=='en'&&p[l+'_'+f])?p[l+'_'+f]:p[f];}
-function _qfEsc(t){return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function _qfList(){
-  if(typeof _solSolutions!=='undefined'&&_solSolutions.length) return _solSolutions.map(x=>x.product);
-  const c=window._lastConcern; return (c&&products[c])?[products[c]]:[];
-}
-function renderQualityScreen(idx){
-  const list=_qfList(), box=document.getElementById('qualityFacts'), tabs=document.getElementById('qualityTabs');
-  if(!box||!tabs) return;
-  if(typeof idx==='number') _qfIdx=idx;
-  if(_qfIdx>=list.length) _qfIdx=0;
-  tabs.innerHTML = list.length>1 ? list.map((p,i)=>`<button class="qf-tab${i===_qfIdx?' active':''}" onclick="renderQualityScreen(${i})">${_qfEsc(_qfField(p,'name'))}</button>`).join('') : '';
-  const p=list[_qfIdx]; if(!p){box.innerHTML='';return;}
-  const L=_qfLabels[currentLang]||_qfLabels.en;
-  let chips=_qfField(p,'badges');
-  if(!chips||!chips.length) chips=String(_qfField(p,'quality')||'').split(/\s*[·,]\s*/).filter(Boolean);
-  const packs=(p.variants||[]).map(v=>v.size+(v.pack?' '+v.pack:''));
-  const uniqPacks=[...new Set(packs)];
-  const card=(icon,title,body)=>`<div class="quality-item"><div class="quality-icon">${icon}</div><div class="quality-text"><h4>${title}</h4>${body}</div></div>`;
-  box.innerHTML=
-    `<div class="qf-head">${p.img?`<img src="${p.img}" alt="${_qfEsc(_qfField(p,'name'))}" onerror="this.style.display='none'">`:''}<h3>${_qfEsc(_qfField(p,'name'))}</h3></div>`+
-    card('🧾',L.ing,`<p>${_qfEsc(_qfField(p,'ingredient'))}</p>`)+
-    card('✅',L.std,`<div class="qf-chips">${chips.map(c=>`<span class="qf-chip">${_qfEsc(c)}</span>`).join('')}</div>`)+
-    card('📋',L.use,`<p>${_qfEsc(_qfField(p,'howTo'))}</p>`)+
-    (uniqPacks.length?card('📦',L.pack,`<p>${_qfEsc(uniqPacks.join(' · '))}</p>`):'');
-}
 
 // NAV
 function setProgress(s){document.getElementById('progressFill').style.width=(s===99?45:Math.round(s/7*100))+'%'}
@@ -2485,7 +2467,6 @@ function goTo(id,s){
   el.classList.add('active');
   resetScroll(el);
   setProgress(s);
-  if(id==='screen-quality'){ _qfIdx=(typeof _solIdx==='number')?_solIdx:0; renderQualityScreen(); }
   // Populate congrats testimonial from selected product
   if(id==='screen-congrats'){
     const concern=window._lastConcern;
@@ -3080,6 +3061,7 @@ function buildProductPanel(concernsForProduct, p){
         ${p.badges ? (((isGu&&p.gu_badges)||(isHi&&p.hi_badges)||(isMr&&p.mr_badges)||p.badges).map(b=>`<div class="pc-cert-cell">${b}</div>`).join('<div class="pc-cert-divider"></div>')) : `<div class="pc-cert-cell">🌱 100% ${uiLabels.vegan}</div>
         <div class="pc-cert-divider"></div>
         <div class="pc-cert-cell">🔬 ${uiLabels.labTested}</div>`}
+        ${_licenceBadge(p.name)}
         ${p.rating?`<div class="pc-cert-divider"></div>
         <div class="pc-cert-cell">⭐ ${p.rating} / 5.0</div>`:''}
       </div>
@@ -3522,8 +3504,20 @@ const langData = {
     'product-cta':         'Continue to Quality Info',
     't-prev':              'Previous', 't-next': 'Next',
     // ── QUALITY ──
-    'quality-title':       'Product Quality Facts',
-    'quality-sub':         'What’s in your product — and what’s not',
+    'quality-title':       'Why Quality Matters',
+    'quality-sub':         'Our uncompromising commitment to purity',
+    'q1-h':                'Triple-Layer Lab Testing',
+    'q1-p':                'HPLC · GC-MS · Clinical Bioassays for each batch',
+    'q1-v':                '✅ Batch Certificate Available',
+    'q2-h':                '100% Vegan Softgels',
+    'q2-p':                'Plant-based capsules — unique in the Indian wellness market',
+    'q2-v':                '🌱 Vegan Society Certified',
+    'q3-h':                'Cold-Pressed Hexane-Free',
+    'q3-p':                'No chemical solvents — preserving full bioactive potency',
+    'q3-v':                '⚗️ Zero Chemical Residue',
+    'q4-h':                'Farm-to-Shelf Traceability',
+    'q4-p':                'QR-coded lot tracking — know exactly where your herb comes from',
+    'q4-v':                '🔍 Scan & Verify',
     'quality-cta':         'See Your Special Offer',
     // ── CONGRATS ──
     'congrats-h2':         'Your Wellness Journey<br>Starts Today!',
@@ -3558,7 +3552,7 @@ const langData = {
     'qr-eyebrow':          '📱 Shop Online Anytime',
     'qr-title':            'Scan to Visit Our Store',
     'qr-hint':             'Point your phone camera at the QR code',
-    'trust-note':          'FSSAI Approved · GMP Certified · Cruelty-Free · Made in India 🇮🇳',
+    'trust-note':          'FSSAI / AYUSH / FDC Licensed · GMP Certified · Made in India 🇮🇳',
     // ── IDLE ──
     'idle-title':          'Still there?',
     'idle-sub':            'Returning to home screen in',
@@ -3573,10 +3567,10 @@ const langData = {
     'variantSheetTitle':   'Select Size & Pack',
     // ── DISCLAIMERS ──
     'lf-home':    'Products are for general wellness support only · Not a substitute for medical advice · Individual results may vary · <span style="cursor:pointer;text-decoration:underline;color:var(--purple)" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">Legal Disclosures</span>',
-    'lf-why':     'Ayurvedic heritage claims are traditional in nature · Not therapeutic or curative claims · AYUSH Compliant · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">Disclosures</span>',
+    'lf-why':     'Ayurvedic heritage claims are traditional in nature · Not therapeutic or curative claims · FSSAI / AYUSH / FDC licensed as applicable · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">Disclosures</span>',
     'lf-sub':     'Recommendations are for informational purposes only · Not medical advice · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">Disclaimers</span>',
     'lf-product': 'Products are wellness supplements, not medicines · Results may vary · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">Full Disclaimers</span>',
-    'lf-quality': 'Lab certifications &amp; scientific documentation available on request · Scientific claims are for informational purposes only · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">Disclaimers</span>',
+    'lf-quality': 'Scientific claims are for informational purposes only · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">Disclaimers</span>',
     'lf-congrats':'These products support general wellness only · Not medicines · Individual results may vary · Consult a doctor if you have a medical condition · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">Full Disclosures</span>',
     'rec-disclaimer-bar': '🤖 Recommendations are based on your inputs only and do not constitute medical advice, diagnosis or treatment. Consult a healthcare professional before use.',
     'congrats-testimonial-disclaimer': 'Testimonials represent individual experiences. Results may vary from person to person. No specific outcome is guaranteed.',
@@ -3593,10 +3587,10 @@ const langData = {
     <p>All recommendations generated by this kiosk are based solely upon user inputs and are not intended to constitute medical diagnosis, medical opinion or treatment recommendations.</p>
     <h4>⭐ Testimonial Disclaimer</h4>
     <p>Testimonials displayed represent individual experiences and results may vary from person to person. They do not constitute guaranteed product outcomes.</p>
-    <h4>🏛️ AYUSH Compliance</h4>
-    <p>NEAT Everyday products are manufactured in compliance with applicable AYUSH regulations. References to Ayurvedic heritage are traditional and cultural in nature and are not intended as therapeutic, curative or disease-treatment claims. AYUSH Licence details are available on request at the store counter.</p>
+    <h4>🏛️ Licensing</h4>
+    <p>NEAT Everyday products are licensed under FSSAI, AYUSH or FDC as applicable to each product; the licence type is shown on each product card. References to Ayurvedic heritage are traditional and cultural in nature and are not intended as therapeutic, curative or disease-treatment claims.</p>
     <h4>🔬 Scientific Claims</h4>
-    <p>References to scientific studies and research publications are for informational purposes. Supporting laboratory reports, certification records and research documentation are maintained by the Company and available for regulatory review on request.</p>
+    <p>References to scientific studies, research and active compounds are for general informational purposes only and should not be read as a claim that the product will produce a particular result.</p>
     <button class="disclaimer-modal-close" onclick="document.getElementById('disclaimerModal').classList.remove('open')">✓ I Understand — Close</button>`,
   },
 
@@ -3669,8 +3663,20 @@ const langData = {
     'product-cta':         'गुणवत्ता जानकारी पर जारी रखें',
     't-prev':              'पिछला', 't-next': 'अगला',
     // ── QUALITY ──
-    'quality-title':       'उत्पाद गुणवत्ता तथ्य',
-    'quality-sub':         'आपके उत्पाद में क्या है — और क्या नहीं',
+    'quality-title':       'गुणवत्ता क्यों महत्वपूर्ण है',
+    'quality-sub':         'शुद्धता के प्रति हमारी अटूट प्रतिबद्धता',
+    'q1-h':                'तीन-स्तरीय लैब परीक्षण',
+    'q1-p':                'HPLC · GC-MS · हर बैच के लिए क्लिनिकल बायोएसेज',
+    'q1-v':                '✅ बैच प्रमाणपत्र उपलब्ध',
+    'q2-h':                '100% शाकाहारी सॉफ्टजेल',
+    'q2-p':                'पौधे-आधारित कैप्सूल — भारतीय वेलनेस बाजार में अनोखा',
+    'q2-v':                '🌱 वेगन सोसाइटी प्रमाणित',
+    'q3-h':                'कोल्ड-प्रेस्ड हेक्सेन-मुक्त',
+    'q3-p':                'कोई रासायनिक विलायक नहीं — पूर्ण जैव-सक्रियता संरक्षित',
+    'q3-v':                '⚗️ शून्य रासायनिक अवशेष',
+    'q4-h':                'खेत से शेल्फ तक ट्रेसेबिलिटी',
+    'q4-p':                'QR-कोडेड लॉट ट्रैकिंग — जानें आपकी जड़ी-बूटी कहाँ से आई',
+    'q4-v':                '🔍 स्कैन करें और सत्यापित करें',
     'quality-cta':         'अपना विशेष ऑफर देखें',
     // ── CONGRATS ──
     'congrats-h2':         'आपकी वेलनेस यात्रा<br>आज से शुरू होती है!',
@@ -3705,7 +3711,7 @@ const langData = {
     'qr-eyebrow':          '📱 कभी भी ऑनलाइन खरीदें',
     'qr-title':            'हमारे स्टोर पर जाने के लिए स्कैन करें',
     'qr-hint':             'QR कोड पर अपना फोन कैमरा लगाएं',
-    'trust-note':          'FSSAI अनुमोदित · GMP प्रमाणित · क्रूरता-मुक्त · भारत में निर्मित 🇮🇳',
+    'trust-note':          'FSSAI / AYUSH / FDC लाइसेंस प्राप्त · GMP प्रमाणित · भारत में निर्मित 🇮🇳',
     // ── IDLE ──
     'idle-title':          'क्या आप अभी भी यहाँ हैं?',
     'idle-sub':            'होम स्क्रीन पर वापस जा रहे हैं',
@@ -3720,10 +3726,10 @@ const langData = {
     'variantSheetTitle':   'साइज़ और पैक चुनें',
     // ── DISCLAIMERS (Hindi) ──
     'lf-home':    'उत्पाद केवल सामान्य स्वास्थ्य सहायता के लिए हैं · चिकित्सीय सलाह का विकल्प नहीं · परिणाम भिन्न हो सकते हैं · <span style="cursor:pointer;text-decoration:underline;color:var(--purple)" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">कानूनी अस्वीकरण</span>',
-    'lf-why':     'आयुर्वेदिक विरासत के संदर्भ परंपरागत हैं · चिकित्सीय या उपचारात्मक दावे नहीं · AYUSH अनुपालन · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">अस्वीकरण</span>',
+    'lf-why':     'आयुर्वेदिक विरासत के संदर्भ परंपरागत हैं · चिकित्सीय या उपचारात्मक दावे नहीं · लागू अनुसार FSSAI / AYUSH / FDC लाइसेंस · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">अस्वीकरण</span>',
     'lf-sub':     'सुझाव केवल जानकारी के लिए हैं · चिकित्सीय सलाह नहीं · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">अस्वीकरण</span>',
     'lf-product': 'उत्पाद वेलनेस सप्लीमेंट हैं, दवाइयाँ नहीं · परिणाम भिन्न हो सकते हैं · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">पूरे अस्वीकरण</span>',
-    'lf-quality': 'लैब प्रमाणपत्र और वैज्ञानिक दस्तावेज़ अनुरोध पर उपलब्ध · वैज्ञानिक दावे केवल सूचना हेतु · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">अस्वीकरण</span>',
+    'lf-quality': 'वैज्ञानिक दावे केवल सूचना हेतु · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">अस्वीकरण</span>',
     'lf-congrats':'ये उत्पाद केवल सामान्य स्वास्थ्य सहायता के लिए हैं · दवाइयाँ नहीं · परिणाम भिन्न हो सकते हैं · चिकित्सीय स्थिति होने पर डॉक्टर से परामर्श लें · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">पूरे अस्वीकरण</span>',
     'rec-disclaimer-bar': '🤖 सुझाव केवल आपके इनपुट पर आधारित हैं और चिकित्सीय सलाह, निदान या उपचार नहीं हैं। उपयोग से पहले स्वास्थ्य विशेषज्ञ से परामर्श लें।',
     'congrats-testimonial-disclaimer': 'प्रशंसापत्र व्यक्तिगत अनुभव हैं। परिणाम व्यक्ति-दर-व्यक्ति भिन्न हो सकते हैं। कोई भी विशेष परिणाम की गारंटी नहीं है।',
@@ -3740,10 +3746,10 @@ const langData = {
     <p>कियोस्क द्वारा उत्पन्न सभी सुझाव केवल उपयोगकर्ता के इनपुट पर आधारित हैं और चिकित्सीय निदान, राय या उपचार सुझाव नहीं हैं।</p>
     <h4>⭐ प्रशंसापत्र अस्वीकरण</h4>
     <p>प्रदर्शित प्रशंसापत्र व्यक्तिगत अनुभव हैं। परिणाम व्यक्ति-दर-व्यक्ति भिन्न हो सकते हैं। ये गारंटीकृत परिणाम नहीं हैं।</p>
-    <h4>🏛️ AYUSH अनुपालन</h4>
-    <p>NEAT Everyday उत्पाद लागू AYUSH नियमों के अनुसार निर्मित हैं। आयुर्वेदिक विरासत के संदर्भ परंपरागत और सांस्कृतिक हैं — चिकित्सीय या रोग-उपचार के दावे नहीं। AYUSH लाइसेंस विवरण अनुरोध पर उपलब्ध है।</p>
+    <h4>🏛️ लाइसेंस</h4>
+    <p>NEAT Everyday उत्पाद, प्रत्येक उत्पाद पर लागू होने के अनुसार, FSSAI, AYUSH या FDC के अंतर्गत लाइसेंस प्राप्त हैं; लाइसेंस का प्रकार हर उत्पाद कार्ड पर दिखाया गया है। आयुर्वेदिक विरासत के संदर्भ परंपरागत और सांस्कृतिक हैं — चिकित्सीय या रोग-उपचार के दावे नहीं।</p>
     <h4>🔬 वैज्ञानिक दावे</h4>
-    <p>वैज्ञानिक अध्ययनों और शोध प्रकाशनों के संदर्भ केवल सूचनात्मक उद्देश्य के लिए हैं। सहायक प्रयोगशाला रिपोर्ट और प्रमाणन दस्तावेज़ अनुरोध पर उपलब्ध हैं।</p>
+    <p>वैज्ञानिक अध्ययनों, शोध और सक्रिय तत्वों के संदर्भ केवल सामान्य जानकारी के लिए हैं — इन्हें किसी विशेष परिणाम का दावा न समझें।</p>
     <button class="disclaimer-modal-close" onclick="document.getElementById('disclaimerModal').classList.remove('open')">✓ समझ गया — बंद करें</button>`,
   },
 
@@ -3816,8 +3822,20 @@ const langData = {
     'product-cta':         'ગુણવત્તા માહિતી ચાલુ રાખો',
     't-prev':              'પાછળ', 't-next': 'આગળ',
     // ── QUALITY ──
-    'quality-title':       'ઉત્પાદન ગુણવત્તા તથ્યો',
-    'quality-sub':         'તમારા ઉત્પાદનમાં શું છે — અને શું નથી',
+    'quality-title':       'ગુણવત્તા શા માટે મહત્ત્વની છે',
+    'quality-sub':         'શુદ્ધતા પ્રત્યેની અમારી અડગ પ્રતિબદ્ધતા',
+    'q1-h':                'ત્રણ-સ્તરીય લૅબ ચકાસણી',
+    'q1-p':                'HPLC · GC-MS · દરેક બૅચ માટે ક્લિનિકલ બાયોઍસેઝ',
+    'q1-v':                '✅ બૅચ પ્રમાણપત્ર ઉપલબ્ધ',
+    'q2-h':                '100% શાકાહારી સૉફ્ટજેલ',
+    'q2-p':                'છોડ-આધારિત કૅપ્સ્યૂલ — ભારતીય વેલનેસ બજારમાં અનન્ય',
+    'q2-v':                '🌱 વેગન સોસાયટી પ્રમાણિત',
+    'q3-h':                'કોલ્ડ-પ્રેસ્ડ હૅક્ઝૅન-મુક્ત',
+    'q3-p':                'કોઈ રાસાયણિક દ્રાવક નહીં — સંપૂર્ણ જૈવ-સક્રિયતા સચવાય',
+    'q3-v':                '⚗️ શૂન્ય રાસાયણિક અવશેષ',
+    'q4-h':                'ખેતરથી શૅલ્ફ સુધી ટ્રૅઝૅબિલિટી',
+    'q4-p':                'QR-કૉડ્ડ લૉટ ટ્રૅકિંગ — જાણો તમારી ઔષધ ક્યાંથી આવી',
+    'q4-v':                '🔍 સ્કૅન કરો અને ચકાસો',
     'quality-cta':         'તમારી વિશેષ ઑફર જુઓ',
     // ── CONGRATS ──
     'congrats-h2':         'તમારી વેલનેસ યાત્રા<br>આજથી શરૂ થાય છે!',
@@ -3852,7 +3870,7 @@ const langData = {
     'qr-eyebrow':          '📱 ગમે ત્યારે ઑનલાઇન ખરીદો',
     'qr-title':            'અમારા સ્ટોરની મુલાકાત માટે સ્કૅન કરો',
     'qr-hint':             'QR કૉડ પર ફોન કૅમેરો ધરો',
-    'trust-note':          'FSSAI મંજૂર · GMP પ્રમાણિત · ક્રૂરતા-મુક્ત · ભારતમાં નિર્મિત 🇮🇳',
+    'trust-note':          'FSSAI / AYUSH / FDC લાઇસન્સ પ્રાપ્ત · GMP પ્રમાણિત · ભારતમાં નિર્મિત 🇮🇳',
     // ── IDLE ──
     'idle-title':          'શું તમે હજી અહીં છો?',
     'idle-sub':            'હોમ સ્ક્રીન પર પાછા જઈ રહ્યા છીએ',
@@ -3867,10 +3885,10 @@ const langData = {
     'variantSheetTitle':   'સાઇઝ અને પૅક પસંદ કરો',
     // ── DISCLAIMERS (Gujarati) ──
     'lf-home':    'ઉત્પાદો ફક્ત સામાન્ય સ્વાસ્થ્ય સહાય માટે · તબીબી સલાહનો વિકલ્પ નથી · પરિણામ અલગ હોઈ શકે · <span style="cursor:pointer;text-decoration:underline;color:var(--purple)" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">કાનૂની અસ્વીકૃતિ</span>',
-    'lf-why':     'આયુર્વેદિક વારસો સંદર્ભો પારંપરિક છે · ઉપચારાત્મક દાવો નથી · AYUSH અનુપાલન · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">અસ્વીકૃતિ</span>',
+    'lf-why':     'આયુર્વેદિક વારસો સંદર્ભો પારંપરિક છે · ઉપચારાત્મક દાવો નથી · લાગુ મુજબ FSSAI / AYUSH / FDC લાઇસન્સ · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">અસ્વીકૃતિ</span>',
     'lf-sub':     'ભલામણો ફક્ત માહિતી માટે · તબીબી સલાહ નથી · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">અસ્વીકૃતિ</span>',
     'lf-product': 'ઉત્પાદો વેલનેસ સપ્લિમેન્ટ છે, દવા નથી · પરિણામ અલગ હોઈ શકે · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">સંપૂર્ણ અસ્વીકૃતિ</span>',
-    'lf-quality': 'લૅબ પ્રમાણપત્ર અને વૈજ્ઞાનિક દસ્તાવેજ વિનંતી પર ઉપલબ્ધ · વૈજ્ઞાનિક દાવો ફક્ત માહિતી માટે · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">અસ્વીકૃતિ</span>',
+    'lf-quality': 'વૈજ્ઞાનિક દાવો ફક્ત માહિતી માટે · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">અસ્વીકૃતિ</span>',
     'lf-congrats':'ઉત્પાદો ફક્ત સામાન્ય સ્વાસ્થ્ય સહાય માટે · દવા નથી · પરિણામ અલગ હોઈ શકે · ચિકિત્સીય સ્થિતિ હોય તો ડૉક્ટર સાથે વાત કરો · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">સંપૂર્ણ અસ્વીકૃતિ</span>',
     'rec-disclaimer-bar': '🤖 ભલામણો ફક્ત તમારા ઇનપુટ પર આધારિત છે અને તે તબીબી સલાહ, નિદાન કે ઉપચાર નથી. ઉપયોગ કરતાં પહેલાં સ્વાસ્થ્ય નિષ્ણાતની સલાહ લો.',
     'congrats-testimonial-disclaimer': 'પ્રશંસાપત્ર વ્યક્તિગત અનુભવ છે. પરિણામ વ્યક્તિ-દર-વ્યક્તિ અલગ હોઈ શકે. કોઈ ચોક્કસ પરિણામની ગેરેંટી નથી.',
@@ -3887,10 +3905,10 @@ const langData = {
     <p>કિઓસ્ક દ્વારા ઉત્પન્ન ભલામણો ફક્ત તમારા ઇનપુટ પર આધારિત છે — તે તબીબી નિદાન, અભિપ્રાય અથવા ઉપચાર ભલામણ નથી.</p>
     <h4>⭐ પ્રશંસાપત્ર અસ્વીકૃતિ</h4>
     <p>પ્રશંસાપત્ર વ્યક્તિગત અનુભવ છે. પરિણામ અલગ-અલગ હોઈ શકે. ગેરેન્ટેડ પરિણામ નથી.</p>
-    <h4>🏛️ AYUSH અનુપાલન</h4>
-    <p>NEAT Everyday ઉત્પાદો AYUSH નિયમો અનુસાર ઉત્પાદિત છે. આયુર્વેદિક વારસાના સંદર્ભ પારંપારિક અને સાંસ્કૃતિક છે — ઉપચારાત્મક કે ચિકિત્સા-ઉપચારના દાવો નથી. AYUSH લાઇસન્સ વિગત ઉપલબ્ધ.</p>
+    <h4>🏛️ લાઇસન્સ</h4>
+    <p>NEAT Everyday ઉત્પાદો, દરેક ઉત્પાદને લાગુ પડે તે મુજબ, FSSAI, AYUSH અથવા FDC હેઠળ લાઇસન્સ પ્રાપ્ત છે; લાઇસન્સનો પ્રકાર દરેક ઉત્પાદ કાર્ડ પર દર્શાવેલ છે. આયુર્વેદિક વારસાના સંદર્ભ પારંપારિક અને સાંસ્કૃતિક છે — ઉપચારાત્મક કે ચિકિત્સા-ઉપચારના દાવો નથી.</p>
     <h4>🔬 વૈજ્ઞાનિક દાવો</h4>
-    <p>વૈજ્ઞાનિક અભ્યાસ અને સંશોધન પ્રકાશનોના સંદર્ભ ફક્ત માહિતી માટે છે. સહાયક લૅબ રિપોર્ટ અને પ્રમાણ-પત્ર-દસ્તાવેજ વિનંતી પર ઉપલબ્ધ.</p>
+    <p>વૈજ્ઞાનિક અભ્યાસ, સંશોધન અને સક્રિય તત્વોના સંદર્ભ ફક્ત સામાન્ય માહિતી માટે છે — તેને કોઈ ચોક્કસ પરિણામનો દાવો ન ગણવો.</p>
     <button class="disclaimer-modal-close" onclick="document.getElementById('disclaimerModal').classList.remove('open')">✓ સમજ્યો — બંધ કરો</button>`,
   },
 
@@ -3963,8 +3981,20 @@ const langData = {
     'product-cta':         'गुणवत्ता माहितीकडे सुरू ठेवा',
     't-prev':              'मागे', 't-next': 'पुढे',
     // ── QUALITY ──
-    'quality-title':       'उत्पादन गुणवत्ता तथ्ये',
-    'quality-sub':         'तुमच्या उत्पादनात काय आहे — आणि काय नाही',
+    'quality-title':       'गुणवत्ता का महत्त्वाची आहे',
+    'quality-sub':         'शुद्धतेप्रती आमची अटल वचनबद्धता',
+    'q1-h':                'तीन-स्तरीय लॅब चाचणी',
+    'q1-p':                'HPLC · GC-MS · प्रत्येक बॅचसाठी क्लिनिकल बायोअॅसेज',
+    'q1-v':                '✅ बॅच प्रमाणपत्र उपलब्ध',
+    'q2-h':                '100% शाकाहारी सॉफ्टजेल',
+    'q2-p':                'वनस्पती-आधारित कॅप्सूल — भारतीय वेलनेस बाजारात अनोखे',
+    'q2-v':                '🌱 वेगन सोसायटी प्रमाणित',
+    'q3-h':                'कोल्ड-प्रेस्ड हेक्सेन-मुक्त',
+    'q3-p':                'कोणतेही रासायनिक द्रावक नाही — पूर्ण जैव-सक्रियता जपली',
+    'q3-v':                '⚗️ शून्य रासायनिक अवशेष',
+    'q4-h':                'शेतापासून शेल्फपर्यंत ट्रेसेबिलिटी',
+    'q4-p':                'QR-कोडेड लॉट ट्रॅकिंग — तुमची औषधी वनस्पती कोठून आली ते जाणा',
+    'q4-v':                '🔍 स्कॅन करा आणि सत्यापित करा',
     'quality-cta':         'तुमची विशेष ऑफर पहा',
     // ── CONGRATS ──
     'congrats-h2':         'तुमचा वेलनेस प्रवास<br>आजपासून सुरू होतो!',
@@ -3999,7 +4029,7 @@ const langData = {
     'qr-eyebrow':          '📱 कधीही ऑनलाइन खरेदी करा',
     'qr-title':            'आमच्या स्टोअरला भेट देण्यासाठी स्कॅन करा',
     'qr-hint':             'QR कोडवर फोन कॅमेरा धरा',
-    'trust-note':          'FSSAI मंजूर · GMP प्रमाणित · क्रूरता-मुक्त · भारतात निर्मित 🇮🇳',
+    'trust-note':          'FSSAI / AYUSH / FDC परवानाधारक · GMP प्रमाणित · भारतात निर्मित 🇮🇳',
     // ── IDLE ──
     'idle-title':          'तुम्ही अजून इथे आहात का?',
     'idle-sub':            'होम स्क्रीनवर परत जात आहोत',
@@ -4014,10 +4044,10 @@ const langData = {
     'variantSheetTitle':   'आकार आणि पॅक निवडा',
     // ── DISCLAIMERS (Marathi) ──
     'lf-home':    'उत्पादने केवळ सामान्य आरोग्य सहायतेसाठी · वैद्यकीय सल्ल्याचा पर्याय नाही · परिणाम बदलू शकतात · <span style="cursor:pointer;text-decoration:underline;color:var(--purple)" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">कायदेशीर अस्वीकरण</span>',
-    'lf-why':     'आयुर्वेदिक वारसा संदर्भ पारंपारिक आहेत · उपचारात्मक दावे नाहीत · AYUSH अनुपालन · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">अस्वीकरण</span>',
+    'lf-why':     'आयुर्वेदिक वारसा संदर्भ पारंपारिक आहेत · उपचारात्मक दावे नाहीत · लागू असल्याप्रमाणे FSSAI / AYUSH / FDC परवाना · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">अस्वीकरण</span>',
     'lf-sub':     'शिफारसी केवळ माहितीसाठी · वैद्यकीय सल्ला नाही · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">अस्वीकरण</span>',
     'lf-product': 'उत्पादने वेलनेस सप्लिमेंट आहेत, औषधे नाहीत · परिणाम बदलू शकतात · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">संपूर्ण अस्वीकरण</span>',
-    'lf-quality': 'लॅब प्रमाणपत्र व वैज्ञानिक दस्तऐवज विनंतीवर उपलब्ध · वैज्ञानिक दावे केवळ माहितीसाठी · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">अस्वीकरण</span>',
+    'lf-quality': 'वैज्ञानिक दावे केवळ माहितीसाठी · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">अस्वीकरण</span>',
     'lf-congrats':'ही उत्पादने केवळ सामान्य आरोग्यासाठी · औषधे नाहीत · परिणाम बदलू शकतात · वैद्यकीय स्थिती असल्यास डॉक्टरांशी बोला · <span style="cursor:pointer;text-decoration:underline;" onclick="document.getElementById(\'disclaimerModal\').classList.add(\'open\')">संपूर्ण अस्वीकरण</span>',
     'rec-disclaimer-bar': '🤖 शिफारसी केवळ तुमच्या इनपुटवर आधारित आहेत आणि वैद्यकीय सल्ला, निदान किंवा उपचार नाहीत. वापरण्यापूर्वी आरोग्य तज्ज्ञांचा सल्ला घ्या.',
     'congrats-testimonial-disclaimer': 'प्रशस्तिपत्रे वैयक्तिक अनुभव आहेत. परिणाम व्यक्तीनुसार बदलू शकतात. कोणत्याही विशिष्ट परिणामाची हमी नाही.',
@@ -4034,10 +4064,10 @@ const langData = {
     <p>कियोस्कद्वारे दिलेल्या सर्व शिफारसी केवळ तुमच्या इनपुटवर आधारित आहेत — त्या वैद्यकीय निदान, मत किंवा उपचार शिफारस नाहीत.</p>
     <h4>⭐ प्रशस्तिपत्र अस्वीकरण</h4>
     <p>प्रदर्शित प्रशस्तिपत्रे वैयक्तिक अनुभव आहेत. परिणाम व्यक्तीनुसार बदलू शकतात. हमी दिलेले परिणाम नाहीत.</p>
-    <h4>🏛️ AYUSH अनुपालन</h4>
-    <p>NEAT Everyday उत्पादने लागू AYUSH नियमांनुसार तयार केली जातात. आयुर्वेदिक वारसा संदर्भ पारंपारिक आणि सांस्कृतिक आहेत — उपचारात्मक किंवा रोग-उपचाराचे दावे नाहीत. AYUSH परवाना तपशील विनंतीवर उपलब्ध.</p>
+    <h4>🏛️ परवाना</h4>
+    <p>NEAT Everyday उत्पादने, प्रत्येक उत्पादनाला लागू असल्याप्रमाणे, FSSAI, AYUSH किंवा FDC अंतर्गत परवानाधारक आहेत; परवान्याचा प्रकार प्रत्येक उत्पादन कार्डवर दाखवला आहे. आयुर्वेदिक वारसा संदर्भ पारंपारिक आणि सांस्कृतिक आहेत — उपचारात्मक किंवा रोग-उपचाराचे दावे नाहीत.</p>
     <h4>🔬 वैज्ञानिक दावे</h4>
-    <p>वैज्ञानिक अभ्यास आणि संशोधन प्रकाशनांचे संदर्भ केवळ माहितीसाठी आहेत. सहाय्यक लॅब अहवाल आणि प्रमाणन दस्तऐवज विनंतीवर उपलब्ध.</p>
+    <p>वैज्ञानिक अभ्यास, संशोधन आणि सक्रिय घटकांचे संदर्भ केवळ सामान्य माहितीसाठी आहेत — त्यांना कोणत्याही विशिष्ट परिणामाचा दावा समजू नये.</p>
     <button class="disclaimer-modal-close" onclick="document.getElementById('disclaimerModal').classList.remove('open')">✓ समजले — बंद करा</button>`,
   }
 };
@@ -4132,8 +4162,6 @@ function _rerenderCurrentScreen() {
       showPersonalizedSolutions();
     }
   }
-  const qScreen=document.getElementById('screen-quality');
-  if (qScreen && qScreen.classList.contains('active')) renderQualityScreen();
   // If the "browse by product" grid is active, rebuild it too
   const productsScreen = document.getElementById('screen-products');
   if (productsScreen && productsScreen.classList.contains('active')) {
